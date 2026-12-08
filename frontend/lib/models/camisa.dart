@@ -5,7 +5,7 @@ class Camisa {
     required this.temporada,
     required this.cor,
     required this.descricao,
-    required this.camisaPedidoId,
+    this.camisaPedidoId,
   });
 
   final int id;
@@ -13,7 +13,7 @@ class Camisa {
   final String temporada;
   final String cor;
   final String descricao;
-  final int camisaPedidoId;
+  final int? camisaPedidoId;
 
   factory Camisa.fromJson(Map<String, dynamic> json) {
     return Camisa(
@@ -22,7 +22,7 @@ class Camisa {
       temporada: json['temporada'],
       cor: json['cor'],
       descricao: json['descricao'],
-      camisaPedidoId: json['camisaPedidoId'],
+      camisaPedidoId: json['camisa_pedido_id'],
     );
   }
 }

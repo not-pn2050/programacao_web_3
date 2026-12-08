@@ -20,17 +20,17 @@ class AppDrawer extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.menu),
             title: const Text('inicio'),
-            onTap: () => Navigator.restorablePushReplacementNamed(context, AppRoutes.inicio)
+            onTap: () => Navigator.pushReplacementNamed(context, AppRoutes.inicio)
           ),
           ListTile(
             leading: const Icon(Icons.menu_book),
             title: const Text('Camisas'),
-            onTap: () => Navigator.restorablePushReplacementNamed(context, AppRoutes.camisas)
+            onTap: () => Navigator.pushReplacementNamed(context, AppRoutes.camisas)
           ),
           ListTile(
             leading: const Icon(Icons.menu),
             title: const Text('Perfil'),
-            onTap: () => Navigator.restorablePushReplacementNamed(context, AppRoutes.perfil),
+            onTap: () => Navigator.pushReplacementNamed(context, AppRoutes.perfil),
           ),
           const Divider(),
           ListTile(

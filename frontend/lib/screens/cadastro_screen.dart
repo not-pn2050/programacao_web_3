@@ -31,6 +31,7 @@ class _CadastrosScreenState extends State<CadastroScreen> {
         senha.text,
         );
     } on ErroDeCadastro catch (e) {
+      if (!mounted) return;
       setState(() {
         carregando = false;
         erro = e.mensagem;
@@ -71,33 +72,44 @@ class _CadastrosScreenState extends State<CadastroScreen> {
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 24),
-                const TextField(
-                  decoration: InputDecoration(
+                TextField(
+                  controller: nome,
+                  decoration: const InputDecoration(
                     labelText: 'Nome',
                     border: OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 16),
-                const TextField(
-                  decoration: InputDecoration(
+                TextField(
+                  controller: email,
+                  decoration: const InputDecoration(
                     labelText: 'E-mail',
                     border: OutlineInputBorder(),
                   ),
                   keyboardType: TextInputType.emailAddress,
                 ),
                 const SizedBox(height: 16),
-                const TextField(
-                  decoration: InputDecoration(
+                TextField(
+                  controller: senha,
+                  decoration: const InputDecoration(
                     labelText: 'Senha',
                     helperText: 'Pelo menos 6 caracteres',
                     border: OutlineInputBorder(),
                   ),
                   obscureText: true,
                 ),
+                if (erro != null) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    erro!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.red),
+                  ),
+                ],
                 const SizedBox(height: 24),
                 ElevatedButton(
                   onPressed: carregando ? null : cadastrar,
-                  child: const Text('Cadastrar'),
+                  child: Text(carregando ? 'Cadastrando...' : 'Cadastrar'),
                 ),
                 const SizedBox(height: 8),
                 TextButton(

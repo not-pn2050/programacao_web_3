@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../models/camisa.dart';
 import '../services/camisa_service.dart';
 import '../widgets/aviso.dart';
-import 'camisa_screen.dart';
+import 'camisas_screen.dart';
 
 class FormularioScreen extends StatefulWidget {
   const FormularioScreen({super.key, this.camisa});
@@ -62,14 +62,24 @@ class _FormularioScreenState extends State<FormularioScreen> {
       return;
     }
     if (!mounted) return;
-    avisar(context, 'camisa não salva');
+    avisar(context, 'Camisa salva');
     Navigator.pop(context, true);
+  }
+
+  @override
+  void dispose() {
+    time.dispose();
+    temporada.dispose();
+    cor.dispose();
+    descricao.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context){
     if (ModalRoute.of(context)!.isFirst) {
-      return const CamisaScreen();
+      // Depois de um F5 o formulário vira a primeira tela: mostra a lista.
+      return const CamisasScreen();
     }
     final editando = widget.camisa != null;
     return Scaffold(
@@ -92,7 +102,7 @@ class _FormularioScreenState extends State<FormularioScreen> {
                     ),
                     validator: (valor) {
                       if ((valor ?? '').trim().isEmpty) {
-                        return 'Informe o titulo';
+                        return 'Informe o time';
                       }
                       return null;
                     },
@@ -128,9 +138,9 @@ class _FormularioScreenState extends State<FormularioScreen> {
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
-                    controller: cor,
+                    controller: descricao,
                     decoration: const InputDecoration(
-                      labelText: 'descricao',
+                      labelText: 'Descrição',
                       border: OutlineInputBorder(),
                     ),
                   ),
