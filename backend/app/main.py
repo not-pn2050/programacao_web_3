@@ -2,6 +2,8 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
+import os
+
 from .database import Base, engine
 from .camisas import controller as camisas_controller
 from .camisas.erros import ErroDeCamisa, CamisaNaoEncontrada
@@ -16,6 +18,7 @@ app.include_router(camisas_controller.router)
 
 app.add_middleware(
     CORSMiddleware,
+    allow_origins=[os.getenv("ENDERECO_DO_APP", "")],
     allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
     allow_methods=["*"],
     allow_headers=["*"],
