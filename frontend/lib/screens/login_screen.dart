@@ -26,6 +26,7 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       await context.read<SessaoService>().entrar(email.text, senha.text);
     } on ErroDeLogin catch (e) {
+      if (!mounted) return;
       setState(() {
         carregando = false;
         erro = e.mensagem;
@@ -65,20 +66,23 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 24),
-                const TextField(
-                  decoration: InputDecoration(
+                TextField(
+                  controller: email,
+                  decoration: const InputDecoration(
                     labelText: 'E-mail',
                     border: OutlineInputBorder(),
                   ),
                   keyboardType: TextInputType.emailAddress,
                 ),
                 const SizedBox(height: 16),
-                const TextField(
-                  decoration: InputDecoration(
-                    labelText: 'senha',
+                TextField(
+                  controller: senha,
+                  decoration: const InputDecoration(
+                    labelText: 'Senha',
                     border:OutlineInputBorder(),
                   ),
-                obscureText: true,
+                  obscureText: true,
+                  onSubmitted: (_) => entrar(),
                 ),
                 if (erro != null) ... [
                   const SizedBox(height: 16),

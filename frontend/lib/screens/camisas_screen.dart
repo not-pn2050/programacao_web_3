@@ -1,5 +1,3 @@
-import 'dart:nativewrappers/_internal/vm/lib/ffi_native_type_patch.dart';
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -71,7 +69,7 @@ class _CamisasScreenState extends State<CamisasScreen> {
         final lista = snapshot.data!;
         if (lista.isEmpty) {
           final frase = busca.isEmpty
-          ? 'Nenhuma camisa aidna.'
+          ? 'Nenhuma camisa ainda.'
           : 'Nenhuma camisa com "$busca" no time';
           return Center(child: Text(frase));
         }

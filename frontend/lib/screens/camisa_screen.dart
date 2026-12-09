@@ -52,7 +52,7 @@ class _CamisaScreenState extends State<CamisaScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context,false),
-            child: const Text('cancelar'),
+            child: const Text('Cancelar'),
             ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
@@ -71,18 +71,19 @@ class _CamisaScreenState extends State<CamisaScreen> {
       setState(() {
         erro = '$e';
       });
-      avisar(context, 'Não conseguiu salvar', erro: true);
+      avisar(context, 'Não conseguiu excluir', erro: true);
       return;
     }
     if (!mounted) return;
-    avisar(context, 'camisa excluída');
+    avisar(context, 'Camisa excluída');
     Navigator.pop(context, true);
   }
 
   @override
   Widget build(BuildContext context) {
     if (widget.id == null) {
-      return const CamisaScreen();
+      // Sem id na rota (o F5 no detalhe): volta para a lista.
+      return const CamisasScreen();
     }
     return Scaffold(
       appBar: AppBar(title: const Text('Camisa')),

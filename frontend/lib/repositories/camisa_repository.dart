@@ -40,7 +40,7 @@ class CamisaRepository {
 
   Future<Camisa> criar (String token, String time, String temporada, String cor, String descricao) async {
     final resposta  = await cliente.post(
-      Uri.parse('$enderecoDaApi/Camsias/'),
+      Uri.parse('$enderecoDaApi/camisas/'),
       headers: {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json',
@@ -55,10 +55,10 @@ class CamisaRepository {
 
   Future<Camisa> atualizar (String token, int id, String time, String temporada, String cor, String descricao) async {
     final resposta = await cliente.patch(
-      Uri.parse('$enderecoDaApi/camisa/$id'),
+      Uri.parse('$enderecoDaApi/camisas/$id'),
       headers: {
         'Authorization': 'Bearer $token',
-        'Content-Type': 'aplication/json',
+        'Content-Type': 'application/json',
       },
       body: jsonEncode({'time': time, 'temporada': temporada, 'cor': cor, 'descricao': descricao}),
       );
