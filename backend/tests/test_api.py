@@ -8,9 +8,15 @@ import tempfile
 os.environ.setdefault("SECRET_KEY", "chave-so-para-os-testes-com-32-bytes-ou-mais")
 os.environ["DATABASE_URL"] = "sqlite:///" + os.path.join(tempfile.mkdtemp(), "teste.db")
 
+from alembic import command  # noqa: E402
+from alembic.config import Config  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app.main import app  # noqa: E402
+
+# O banco de teste nasce do mesmo jeito que o de producao: pelas migracoes.
+_PASTA_BACKEND = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+command.upgrade(Config(os.path.join(_PASTA_BACKEND, "alembic.ini")), "head")
 
 cliente = TestClient(app)
 

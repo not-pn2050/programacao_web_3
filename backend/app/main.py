@@ -4,13 +4,12 @@ from fastapi.middleware.cors import CORSMiddleware
 
 import os
 
-from .database import Base, engine
 from .camisas import controller as camisas_controller
 from .camisas.erros import ErroDeCamisa, CamisaNaoEncontrada
 from .usuarios import controller as usuarios_controller
 from .usuarios.erros import ErroDeusuario, CredenciaisInvalidas
 
-Base.metadata.create_all(bind=engine)
+# As tabelas sao criadas pelas migracoes do Alembic: alembic upgrade head
 
 app = FastAPI(title="API do Meu Projeto", version="0.1.0")
 app.include_router(usuarios_controller.router)
