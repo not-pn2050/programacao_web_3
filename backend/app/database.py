@@ -21,8 +21,7 @@ engine = create_engine(URL, connect_args=ARGS)
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
 
 class Base(DeclarativeBase):
-    """Todas as tabelas herdam daqui. E assim que o SQLAlchemy     
-    descobre quais existem."""
+    pass
 
 
 def get_db():

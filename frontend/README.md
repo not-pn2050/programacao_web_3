@@ -1,17 +1,19 @@
-# frontend
+### frontend
 
-A new Flutter project.
+## passo a passo
 
-## Getting Started
+# 1 baixar o flutter
 
-This project is a starting point for a Flutter application.
+com a API rodando, abra **outro terminal** execute:
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+cd frontend
+flutter pub get
+flutter run -d chrome
+```
+# rodar o app
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter run -d chrome --dart-define=ENDERECO_DA_API=https://SUA-API.onrender.com
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
